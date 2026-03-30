@@ -1,0 +1,26 @@
+{
+  "name": "管理栄養士お助けアプリ by Tony",
+  "short_name": "栄養士アプリ",
+  "description": "対象者情報から1週間分の献立と栄養アドバイスを提案するPWAアプリです。",
+  "lang": "ja",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4fbff",
+  "theme_color": "#3aa7a3",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

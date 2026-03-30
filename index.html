@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理栄養士お助けアプリby Tony</title>
+  <meta name="theme-color" content="#3aa7a3" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="管理栄養士お助けアプリ" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg1: #f4fbff;
+      --bg2: #edfdf6;
+      --card: rgba(255,255,255,0.88);
+      --line: #d9ecf0;
+      --text: #23404a;
+      --muted: #5f7b84;
+      --primary: #3aa7a3;
+      --primary-dark: #228a86;
+      --accent: #7cc7ff;
+      --danger: #d85f6f;
+      --shadow: 0 12px 30px rgba(69, 136, 154, 0.14);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(124,199,255,0.32), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(108,214,160,0.28), transparent 30%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      min-height: 100vh;
+    }
+
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(240,255,250,0.92));
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      padding: 34px 26px;
+      margin-bottom: 24px;
+    }
+
+    .hero::after {
+      content: "＋";
+      position: absolute;
+      right: 26px;
+      top: 14px;
+      font-size: 72px;
+      font-weight: 800;
+      color: rgba(58, 167, 163, 0.11);
+      line-height: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(58, 167, 163, 0.1);
+      color: var(--primary-dark);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(30px, 5vw, 44px);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 760px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.9);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .panel h2 {
+      margin: 0 0 16px;
+      font-size: 22px;
+    }
+
+    .section-label {
+      margin: 20px 0 12px;
+      color: var(--primary-dark);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    input, select, textarea, button {
+      font: inherit;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.96);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: var(--text);
+      outline: none;
+      transition: 0.18s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(124,199,255,0.18);
+    }
+
+    textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .three {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 16px;
+      padding: 13px 16px;
+      cursor: pointer;
+      font-weight: 800;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(47, 127, 133, 0.18);
+    }
+
+    .primary {
+      background: linear-gradient(135deg, var(--primary), #62c7a5);
+      color: #fff;
+    }
+
+    .secondary {
+      background: #eff8fb;
+      color: var(--primary-dark);
+      border: 1px solid #d6edf3;
+    }
+
+    .danger {
+      background: #fff2f3;
+      color: var(--danger);
+      border: 1px solid #ffd2d7;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .toolbar input {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .summary-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .metric {
+      background: linear-gradient(180deg, #ffffff, #f7fcfe);
+      border: 1px solid #e2f0f2;
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .metric .k {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .metric .v {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .result-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .help {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+      background: #f8fcff;
+      border: 1px dashed #cfe7f1;
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin-top: 12px;
+    }
+
+    .days {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .day-card {
+      border: 1px solid #e2f1ef;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(247,255,253,0.95));
+      overflow: hidden;
+    }
+
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 18px;
+      background: linear-gradient(135deg, rgba(58,167,163,0.08), rgba(124,199,255,0.14));
+      border-bottom: 1px solid #e4f1f2;
+    }
+
+    .day-title {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .day-kcal {
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: rgba(255,255,255,0.82);
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid #d8eded;
+      white-space: nowrap;
+    }
+
+    .meal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding: 18px;
+    }
+
+    .meal {
+      border: 1px solid #e6f0f2;
+      background: rgba(255,255,255,0.95);
+      border-radius: 18px;
+      padding: 14px;
+      min-height: 195px;
+    }
+
+    .meal h4 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: var(--primary-dark);
+    }
+
+    .meal .name {
+      font-weight: 800;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .chip {
+      font-size: 12px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: #f2fbff;
+      border: 1px solid #d8edf4;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .meal ul {
+      padding-left: 18px;
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .advice {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid #d8edf1;
+      background: linear-gradient(180deg, #fbffff, #f4fbfd);
+    }
+
+    .advice h3 {
+      margin: 0 0 10px;
+    }
+
+    .advice ul {
+      margin: 0;
+      padding-left: 20px;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    .empty {
+      display: grid;
+      place-items: center;
+      min-height: 380px;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed #cfe7eb;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.55);
+      padding: 24px;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 1060px) {
+      .grid { grid-template-columns: 1fr; }
+      .summary-cards { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      .meal-grid { grid-template-columns: 1fr; }
+      .three { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .shell { padding: 16px 12px 28px; }
+      .hero, .panel { padding: 18px; }
+      .two, .actions, .summary-cards { grid-template-columns: 1fr; }
+      .day-header { align-items: flex-start; flex-direction: column; }
+    }
+
+    .install-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, rgba(58,167,163,0.12), rgba(124,199,255,0.16));
+      border: 1px solid #d7ecef;
+      border-radius: 18px;
+      box-shadow: 0 8px 18px rgba(69, 136, 154, 0.08);
+    }
+
+    .install-banner.show {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .install-banner p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .install-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <div class="badge">🏥 病院テーマ × 明るく健康的な献立サポート</div>
+      <h1>管理栄養士お助けアプリ by Tony</h1>
+      <p>
+        対象者の情報を入力するだけで、1週間分・1日3食の食事メニューと推定カロリー、
+        食生活のアドバイスを自動表示します。保存設定を有効にすると、記入内容をブラウザ内に保管し、名前検索で再表示できます。
+      </p>
+    </section>
+
+
+    <div class="install-banner" id="installBanner">
+      <p>このアプリはPWA対応です。ホーム画面に追加すると、アプリのように起動できます。</p>
+      <div class="install-actions">
+        <button class="primary" id="installBtn" type="button">ホーム画面に追加</button>
+        <button class="secondary" id="closeInstallBtn" type="button">閉じる</button>
+      </div>
+    </div>
+
+
+    <div class="grid">
+      <section class="panel">
+        <h2>対象者情報の入力</h2>
+
+        <div class="section-label">基本情報</div>
+        <div class="field">
+          <label for="personName">名前</label>
+          <input id="personName" type="text" placeholder="例：山田 花子" />
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="writerName">情報記入者</label>
+            <input id="writerName" type="text" placeholder="例：担当栄養士 田中" />
+          </div>
+          <div class="field">
+            <label for="sex">性別</label>
+            <select id="sex">
+              <option value="女性">女性</option>
+              <option value="男性">男性</option>
+              <option value="その他">その他</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="three">
+          <div class="field">
+            <label for="height">身長(cm)</label>
+            <input id="height" type="number" min="50" max="250" placeholder="160" />
+          </div>
+          <div class="field">
+            <label for="weight">体重(kg)</label>
+            <input id="weight" type="number" min="10" max="300" placeholder="55" />
+          </div>
+          <div class="field">
+            <label for="age">年齢</label>
+            <input id="age" type="number" min="0" max="120" placeholder="45" />
+          </div>
+        </div>
+
+        <div class="three">
+          <div class="field">
+            <label for="bmi">BMI</label>
+            <input id="bmi" type="number" step="0.1" placeholder="自動または手入力" />
+          </div>
+          <div class="field">
+            <label for="bloodSugar">血糖値(mg/dL)</label>
+            <input id="bloodSugar" type="number" step="1" placeholder="95" />
+          </div>
+          <div class="field">
+            <label for="activity">活動量</label>
+            <select id="activity">
+              <option value="低い">低い</option>
+              <option value="普通" selected>普通</option>
+              <option value="高い">高い</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-label">健康状態・条件</div>
+        <div class="field">
+          <label for="allergies">アレルギー食品</label>
+          <input id="allergies" type="text" placeholder="例：えび、かに、卵" />
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="chronic">持病</label>
+            <input id="chronic" type="text" placeholder="例：高血圧、糖尿病" />
+          </div>
+          <div class="field">
+            <label for="goal">食事の方針</label>
+            <select id="goal">
+              <option value="バランス重視" selected>バランス重視</option>
+              <option value="減量向け">減量向け</option>
+              <option value="血糖配慮">血糖配慮</option>
+              <option value="高たんぱく">高たんぱく</option>
+              <option value="塩分控えめ">塩分控えめ</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="budget">1食あたりの費用指定</label>
+            <select id="budget">
+              <option value="指定なし">指定なし</option>
+              <option value="500円以内">500円以内</option>
+              <option value="800円以内" selected>800円以内</option>
+              <option value="1000円以内">1000円以内</option>
+              <option value="1500円以内">1500円以内</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="saveOption">情報の保管</label>
+            <select id="saveOption">
+              <option value="しない" selected>しない</option>
+              <option value="する">する</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notes">その他必要な項目・備考</label>
+          <textarea id="notes" placeholder="例：やわらかい食事希望、和食中心、朝は少なめ など"></textarea>
+        </div>
+
+        <div class="actions">
+          <button class="primary" id="generateBtn">献立を作成する</button>
+          <button class="secondary" id="saveBtn">入力内容を保存</button>
+          <button class="secondary" id="loadBtn">名前で検索して読込</button>
+          <button class="danger" id="resetBtn">入力をリセット</button>
+        </div>
+
+        <div class="help">
+          BMIが未入力の場合は、身長・体重から自動計算します。名前検索は「情報の保管」を有効にして保存したデータが対象です。
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="result-head">
+          <h2>1週間の食事メニュー</h2>
+          <div class="toolbar">
+            <input id="searchName" type="text" placeholder="名前検索機能：保存済みの名前を入力" />
+            <button class="secondary" id="searchBtn">検索</button>
+          </div>
+        </div>
+
+        <div class="summary-cards">
+          <div class="metric">
+            <div class="k">対象者</div>
+            <div class="v" id="metricName">-</div>
+          </div>
+          <div class="metric">
+            <div class="k">推定BMI</div>
+            <div class="v" id="metricBMI">-</div>
+          </div>
+          <div class="metric">
+            <div class="k">1日目安カロリー</div>
+            <div class="v" id="metricCalorie">-</div>
+          </div>
+          <div class="metric">
+            <div class="k">食事方針</div>
+            <div class="v" id="metricGoal">-</div>
+          </div>
+        </div>
+
+        <div id="resultArea" class="empty">
+          <div>
+            <h3 style="margin-top:0;">まだ献立が作成されていません</h3>
+            <p>左側の情報を入力し、「献立を作成する」を押すと、1週間分の朝食・昼食・夕食が表示されます。</p>
+          </div>
+        </div>
+
+        <div class="footer-note">
+          ※ 本アプリの献立・アドバイスは参考用の簡易提案です。実際の治療食や制限食は、医師・管理栄養士の判断に基づいて調整してください。
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const storageKey = "dietitianHelperProfiles";
+
+    const mealDatabase = {
+      breakfast: [
+        { name: "鮭おにぎり・具だくさん味噌汁・ヨーグルト", kcal: 430, price: 420, tags: ["和食", "朝食"], items: ["鮭おにぎり", "豆腐とわかめの味噌汁", "無糖ヨーグルト", "キウイ"] },
+        { name: "全粒粉トースト・ゆで卵・野菜スープ", kcal: 410, price: 380, tags: ["洋食", "朝食", "高たんぱく"], items: ["全粒粉トースト", "ゆで卵", "ミネストローネ", "牛乳"] },
+        { name: "オートミール粥・バナナ・豆乳", kcal: 390, price: 300, tags: ["血糖配慮", "朝食"], items: ["オートミール", "バナナ半分", "無調整豆乳", "ナッツ少量"] },
+        { name: "ごはん・納豆・ほうれん草のおひたし・味噌汁", kcal: 450, price: 350, tags: ["和食", "高たんぱく"], items: ["ごはん", "納豆", "おひたし", "なめこ汁"] },
+        { name: "鶏ささみサンド・温野菜・スープ", kcal: 440, price: 480, tags: ["高たんぱく", "洋食"], items: ["全粒粉サンド", "鶏ささみ", "温野菜", "コーンスープ"] },
+        { name: "雑炊・白身魚ほぐし・りんご", kcal: 360, price: 360, tags: ["やさしい", "朝食"], items: ["卵なし雑炊", "白身魚", "りんご", "麦茶"] }
+      ],
+      lunch: [
+        { name: "鶏むね肉の照り焼き・玄米・ひじき煮", kcal: 620, price: 650, tags: ["和食", "高たんぱく"], items: ["鶏むね肉の照り焼き", "玄米ごはん", "ひじき煮", "具だくさん汁"] },
+        { name: "さばの塩控えめ焼き・麦ごはん・温野菜", kcal: 610, price: 700, tags: ["塩分控えめ", "和食"], items: ["さば焼き", "麦ごはん", "ブロッコリー", "豆腐汁"] },
+        { name: "豆腐ハンバーグ・雑穀ごはん・サラダ", kcal: 590, price: 620, tags: ["バランス", "和食"], items: ["豆腐ハンバーグ", "雑穀ごはん", "海藻サラダ", "コンソメスープ"] },
+        { name: "野菜たっぷりチキンカレー（控えめ）", kcal: 640, price: 680, tags: ["人気", "高たんぱく"], items: ["チキンカレー", "サラダ", "ヨーグルト"] },
+        { name: "鮭のホイル焼き・ごはん・かぼちゃ煮", kcal: 600, price: 690, tags: ["和食", "血糖配慮"], items: ["鮭ホイル焼き", "ごはん", "かぼちゃ煮", "味噌汁"] },
+        { name: "豚しゃぶサラダ・おにぎり・野菜スープ", kcal: 570, price: 610, tags: ["減量向け", "さっぱり"], items: ["豚しゃぶサラダ", "梅おにぎり", "野菜スープ"] },
+        { name: "親子丼風（低糖質調整）・小鉢・味噌汁", kcal: 610, price: 580, tags: ["血糖配慮", "和食"], items: ["鶏と玉ねぎの丼風", "冷ややっこ", "味噌汁"] }
+      ],
+      dinner: [
+        { name: "白身魚の蒸し物・ごはん・小松菜の煮びたし", kcal: 560, price: 720, tags: ["やさしい", "和食"], items: ["白身魚の蒸し物", "ごはん", "小松菜の煮びたし", "すまし汁"] },
+        { name: "鶏団子と野菜のスープ煮・雑穀ごはん", kcal: 580, price: 630, tags: ["塩分控えめ", "高たんぱく"], items: ["鶏団子スープ煮", "雑穀ごはん", "ブロッコリー胡麻和え"] },
+        { name: "豆腐ときのこのあんかけ・玄米・酢の物", kcal: 530, price: 520, tags: ["減量向け", "血糖配慮"], items: ["豆腐あんかけ", "玄米", "きゅうりの酢の物", "味噌汁"] },
+        { name: "牛赤身と野菜の炒め物・ごはん・スープ", kcal: 620, price: 850, tags: ["高たんぱく", "スタミナ"], items: ["牛赤身炒め", "ごはん", "中華風スープ", "トマトサラダ"] },
+        { name: "鮭のちゃんちゃん焼き風・麦ごはん・冷ややっこ", kcal: 610, price: 780, tags: ["和食", "バランス"], items: ["鮭と野菜の味噌炒め", "麦ごはん", "冷ややっこ"] },
+        { name: "鶏むね肉の香草焼き・温野菜・パン", kcal: 570, price: 760, tags: ["洋食", "高たんぱく"], items: ["鶏むね肉の香草焼き", "温野菜", "ロールパン", "スープ"] },
+        { name: "たらと野菜のトマト煮・豆サラダ", kcal: 540, price: 700, tags: ["洋食", "血糖配慮"], items: ["たらのトマト煮", "豆サラダ", "小さめパン"] }
+      ]
+    };
+
+    const allergensMap = {
+      "えび": ["えび"],
+      "かに": ["かに"],
+      "卵": ["卵", "親子"],
+      "乳": ["ヨーグルト", "牛乳", "チーズ"],
+      "小麦": ["トースト", "パン", "サンド"],
+      "さけ": ["鮭"],
+      "さば": ["さば"],
+      "大豆": ["豆腐", "納豆", "豆乳"],
+      "豚": ["豚"],
+      "牛": ["牛"],
+      "鶏": ["鶏"],
+    };
+
+    function toNumber(value) {
+      const n = parseFloat(value);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function calculateBMI(height, weight) {
+      if (!height || !weight) return 0;
+      const m = height / 100;
+      if (!m) return 0;
+      return weight / (m * m);
+    }
+
+    function getFormData() {
+      const height = toNumber($("height").value);
+      const weight = toNumber($("weight").value);
+      const bmiManual = toNumber($("bmi").value);
+      const calculatedBmi = bmiManual || calculateBMI(height, weight);
+
+      return {
+        name: $("personName").value.trim(),
+        writerName: $("writerName").value.trim(),
+        sex: $("sex").value,
+        height,
+        weight,
+        age: toNumber($("age").value),
+        bmi: calculatedBmi,
+        bloodSugar: toNumber($("bloodSugar").value),
+        activity: $("activity").value,
+        allergies: $("allergies").value.trim(),
+        chronic: $("chronic").value.trim(),
+        goal: $("goal").value,
+        budget: $("budget").value,
+        saveOption: $("saveOption").value,
+        notes: $("notes").value.trim(),
+      };
+    }
+
+    function setFormData(data) {
+      $("personName").value = data.name || "";
+      $("writerName").value = data.writerName || "";
+      $("sex").value = data.sex || "女性";
+      $("height").value = data.height || "";
+      $("weight").value = data.weight || "";
+      $("age").value = data.age || "";
+      $("bmi").value = data.bmi ? Number(data.bmi).toFixed(1) : "";
+      $("bloodSugar").value = data.bloodSugar || "";
+      $("activity").value = data.activity || "普通";
+      $("allergies").value = data.allergies || "";
+      $("chronic").value = data.chronic || "";
+      $("goal").value = data.goal || "バランス重視";
+      $("budget").value = data.budget || "800円以内";
+      $("saveOption").value = data.saveOption || "しない";
+      $("notes").value = data.notes || "";
+    }
+
+    function getProfiles() {
+      try {
+        return JSON.parse(localStorage.getItem(storageKey) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveProfile(data) {
+      if (!data.name) {
+        alert("保存には名前の入力が必要です。");
+        return false;
+      }
+      const profiles = getProfiles().filter((p) => p.name !== data.name);
+      profiles.push({ ...data, savedAt: new Date().toISOString() });
+      localStorage.setItem(storageKey, JSON.stringify(profiles));
+      return true;
+    }
+
+    function findProfileByName(name) {
+      return getProfiles().find((p) => p.name === name.trim());
+    }
+
+    function dailyTargetCalories(data) {
+      const weight = data.weight || 55;
+      let kcal = weight * 30;
+
+      if (data.activity === "低い") kcal -= 150;
+      if (data.activity === "高い") kcal += 180;
+
+      if (data.goal === "減量向け") kcal -= 250;
+      if (data.goal === "高たんぱく") kcal += 120;
+      if (data.goal === "血糖配慮") kcal -= 80;
+      if (data.goal === "塩分控えめ") kcal -= 30;
+
+      if (data.age >= 65) kcal -= 80;
+      if (data.bmi >= 25) kcal -= 100;
+      if (data.bmi > 0 && data.bmi < 18.5) kcal += 120;
+
+      return Math.max(1200, Math.round(kcal));
+    }
+
+    function budgetLimit(label) {
+      const map = {
+        "指定なし": Infinity,
+        "500円以内": 500,
+        "800円以内": 800,
+        "1000円以内": 1000,
+        "1500円以内": 1500,
+      };
+      return map[label] ?? Infinity;
+    }
+
+    function includesAny(text, words) {
+      return words.some((w) => text.includes(w));
+    }
+
+    function isMealAllowed(meal, data) {
+      const text = `${meal.name} ${meal.items.join(" ")}`;
+      const allergies = data.allergies.split(/[、,\s]+/).map((s) => s.trim()).filter(Boolean);
+
+      for (const a of allergies) {
+        const hitWords = allergensMap[a] || [a];
+        if (includesAny(text, hitWords)) return false;
+      }
+
+      if (meal.price > budgetLimit(data.budget)) return false;
+
+      if (data.goal === "血糖配慮" && text.includes("カレー")) return false;
+      if (data.goal === "塩分控えめ" && text.includes("ちゃんちゃん")) return false;
+      if (data.notes.includes("和食") && meal.tags.includes("洋食")) return false;
+      if (data.notes.includes("やわらか") && !meal.tags.includes("やさしい") && text.includes("炒め")) return false;
+
+      return true;
+    }
+
+    function scoreMeal(meal, data) {
+      let score = 0;
+      const text = `${meal.name} ${meal.tags.join(" ")} ${meal.items.join(" ")}`;
+
+      if (data.goal === "高たんぱく" && includesAny(text, ["鶏", "鮭", "さば", "白身魚", "豆腐", "卵", "牛赤身"])) score += 4;
+      if (data.goal === "減量向け" && meal.kcal <= 580) score += 4;
+      if (data.goal === "血糖配慮" && includesAny(text, ["玄米", "麦", "雑穀", "オートミール", "豆腐"])) score += 4;
+      if (data.goal === "塩分控えめ" && includesAny(text, ["蒸し", "スープ煮", "温野菜", "ホイル焼き"])) score += 4;
+      if (data.goal === "バランス重視") score += 2;
+
+      if ((data.chronic + data.notes).includes("糖尿病") && includesAny(text, ["玄米", "麦", "オートミール", "豆腐"])) score += 3;
+      if ((data.chronic + data.notes).includes("高血圧") && includesAny(text, ["塩控えめ", "蒸し", "温野菜"])) score += 3;
+      if (data.bloodSugar >= 110 && meal.kcal < 620) score += 2;
+      if (data.notes.includes("朝は少なめ") && meal.kcal < 420 && meal.tags.includes("朝食")) score += 4;
+      if (data.notes.includes("和食") && meal.tags.includes("和食")) score += 2;
+      if (meal.price <= budgetLimit(data.budget)) score += 1;
+
+      return score;
+    }
+
+    function pickMeal(type, data, usedSet, dayIndex) {
+      const candidates = mealDatabase[type]
+        .filter((meal) => isMealAllowed(meal, data))
+        .map((meal) => ({ ...meal, score: scoreMeal(meal, data) }));
+
+      const pool = (candidates.length ? candidates : mealDatabase[type].map((m) => ({ ...m, score: 0 })))
+        .filter((m) => !usedSet.has(`${type}:${m.name}`) || usedSet.size > mealDatabase[type].length - 2)
+        .sort((a, b) => b.score - a.score || a.kcal - b.kcal);
+
+      const choice = pool[dayIndex % Math.max(1, Math.min(pool.length, 4))] || pool[0];
+      usedSet.add(`${type}:${choice.name}`);
+      return choice;
+    }
+
+    function generateAdvice(data, targetCalories) {
+      const advice = [];
+
+      advice.push(`1日の目安摂取カロリーは約${targetCalories}kcalを基準に設定しています。体調や活動量に応じて主食量を微調整してください。`);
+
+      if (data.bloodSugar >= 110 || data.goal === "血糖配慮" || data.chronic.includes("糖尿病")) {
+        advice.push("血糖値に配慮し、主食は一度に食べ過ぎず、玄米・麦ごはん・雑穀などを取り入れる構成を意識しています。");
+      }
+
+      if (data.chronic.includes("高血圧") || data.goal === "塩分控えめ") {
+        advice.push("塩分が多くなりやすい加工食品や汁物の飲み干しを控え、だし・香味野菜を活用すると継続しやすくなります。");
+      }
+
+      if (data.bmi >= 25 || data.goal === "減量向け") {
+        advice.push("減量を意識する場合は、夕食の主食量を控えめにし、野菜とたんぱく質を先に食べると満足感が得やすいです。");
+      }
+
+      if ((data.bmi > 0 && data.bmi < 18.5) || data.notes.includes("食欲低下")) {
+        advice.push("食事量が入りにくい場合は、3食に加えて間食としてヨーグルトや豆乳、果物などを少量ずつ取り入れる方法が有効です。");
+      }
+
+      if (data.goal === "高たんぱく") {
+        advice.push("筋肉量維持のため、毎食で魚・鶏肉・豆腐・卵などのたんぱく源を確保する構成にしています。");
+      }
+
+      advice.push("水分補給、よく噛むこと、食事時間を整えることも栄養管理では重要です。必要に応じて医療職と連携して調整してください。");
+      return advice;
+    }
+
+    function generatePlan(data) {
+      const targetCalories = dailyTargetCalories(data);
+      const breakfastTarget = Math.round(targetCalories * 0.28);
+      const lunchTarget = Math.round(targetCalories * 0.36);
+      const dinnerTarget = Math.round(targetCalories * 0.36);
+      const days = ["月曜日", "火曜日", "水曜日", "木曜日", "金曜日", "土曜日", "日曜日"];
+      const used = new Set();
+
+      const plan = days.map((day, index) => {
+        const breakfast = pickMeal("breakfast", data, used, index);
+        const lunch = pickMeal("lunch", data, used, index + 1);
+        const dinner = pickMeal("dinner", data, used, index + 2);
+        const total = breakfast.kcal + lunch.kcal + dinner.kcal;
+        return { day, total, targets: { breakfastTarget, lunchTarget, dinnerTarget }, breakfast, lunch, dinner };
+      });
+
+      return { targetCalories, plan, advice: generateAdvice(data, targetCalories) };
+    }
+
+    function mealHtml(title, meal, target) {
+      return `
+        <article class="meal">
+          <h4>${title}</h4>
+          <div class="name">${meal.name}</div>
+          <div class="meta">
+            <span class="chip">約${meal.kcal}kcal</span>
+            <span class="chip">目安 ${target}kcal</span>
+            <span class="chip">約${meal.price}円</span>
+          </div>
+          <ul>
+            ${meal.items.map((item) => `<li>${item}</li>`).join("")}
+          </ul>
+        </article>
+      `;
+    }
+
+    function renderPlan(data, generated) {
+      $("metricName").textContent = data.name || "-";
+      $("metricBMI").textContent = data.bmi ? data.bmi.toFixed(1) : "-";
+      $("metricCalorie").textContent = `${generated.targetCalories} kcal`;
+      $("metricGoal").textContent = data.goal || "-";
+
+      const dayHtml = generated.plan.map((day) => `
+        <section class="day-card">
+          <div class="day-header">
+            <div class="day-title">${day.day}</div>
+            <div class="day-kcal">1日合計 ${day.total} kcal</div>
+          </div>
+          <div class="meal-grid">
+            ${mealHtml("朝食", day.breakfast, day.targets.breakfastTarget)}
+            ${mealHtml("昼食", day.lunch, day.targets.lunchTarget)}
+            ${mealHtml("夕食", day.dinner, day.targets.dinnerTarget)}
+          </div>
+        </section>
+      `).join("");
+
+      const adviceHtml = `
+        <div class="advice">
+          <h3>食事アドバイス</h3>
+          <ul>${generated.advice.map((a) => `<li>${a}</li>`).join("")}</ul>
+        </div>
+      `;
+
+      $("resultArea").className = "days";
+      $("resultArea").innerHTML = dayHtml + adviceHtml;
+    }
+
+    function validate(data) {
+      if (!data.name) return "名前を入力してください。";
+      if (!data.height || !data.weight || !data.age) return "身長・体重・年齢を入力してください。";
+      return "";
+    }
+
+    $("generateBtn").addEventListener("click", () => {
+      const data = getFormData();
+      const error = validate(data);
+      if (error) return alert(error);
+      $("bmi").value = data.bmi ? data.bmi.toFixed(1) : "";
+      const generated = generatePlan(data);
+      renderPlan(data, generated);
+      if (data.saveOption === "する") saveProfile(data);
+    });
+
+    $("saveBtn").addEventListener("click", () => {
+      const data = getFormData();
+      if (saveProfile(data)) alert("入力内容を保存しました。");
+    });
+
+    $("loadBtn").addEventListener("click", () => {
+      const name = $("searchName").value.trim() || $("personName").value.trim();
+      if (!name) return alert("検索する名前を入力してください。");
+      const profile = findProfileByName(name);
+      if (!profile) return alert("該当する保存データが見つかりませんでした。");
+      setFormData(profile);
+      const generated = generatePlan(getFormData());
+      renderPlan(getFormData(), generated);
+      alert("保存データを読み込みました。");
+    });
+
+    $("searchBtn").addEventListener("click", () => {
+      const name = $("searchName").value.trim();
+      if (!name) return alert("検索する名前を入力してください。");
+      const profile = findProfileByName(name);
+      if (!profile) return alert("該当する保存データが見つかりませんでした。");
+      setFormData(profile);
+      const generated = generatePlan(getFormData());
+      renderPlan(getFormData(), generated);
+    });
+
+    $("resetBtn").addEventListener("click", () => {
+      if (!confirm("入力内容をリセットしますか？")) return;
+      setFormData({});
+      $("searchName").value = "";
+      $("metricName").textContent = "-";
+      $("metricBMI").textContent = "-";
+      $("metricCalorie").textContent = "-";
+      $("metricGoal").textContent = "-";
+      $("resultArea").className = "empty";
+      $("resultArea").innerHTML = `
+        <div>
+          <h3 style="margin-top:0;">まだ献立が作成されていません</h3>
+          <p>左側の情報を入力し、「献立を作成する」を押すと、1週間分の朝食・昼食・夕食が表示されます。</p>
+        </div>
+      `;
+    });
+
+    ["height", "weight"].forEach((id) => {
+      $(id).addEventListener("input", () => {
+        const height = toNumber($("height").value);
+        const weight = toNumber($("weight").value);
+        const bmi = calculateBMI(height, weight);
+        if (bmi) $("bmi").value = bmi.toFixed(1);
+      });
+    });
+
+    let deferredPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredPrompt = event;
+      $("installBanner").classList.add("show");
+    });
+
+    $("installBtn").addEventListener("click", async () => {
+      if (!deferredPrompt) {
+        alert("この端末では、ブラウザのメニューから『ホーム画面に追加』を選んでください。");
+        return;
+      }
+
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      $("installBanner").classList.remove("show");
+    });
+
+    $("closeInstallBtn").addEventListener("click", () => {
+      $("installBanner").classList.remove("show");
+    });
+
+    window.addEventListener("appinstalled", () => {
+      $("installBanner").classList.remove("show");
+      deferredPrompt = null;
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((error) => {
+          console.error("Service Worker registration failed:", error);
+        });
+      });
+    }
+
+  </script>
+</body>
+</html>
